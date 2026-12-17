@@ -4,8 +4,10 @@
 
 void show_intro();
 void show_error(const char *message);
+void check_name(const char *name,const char *message,const int code);
 FILE *open_input_file(const char *name);
 FILE *create_output_file(const char *name);
+void close_output_file(FILE *output);
 void read_data(void *data,const size_t length,FILE *input);
 void write_data(const void *data,const size_t length,FILE *output);
 char *get_memory(const size_t length);
@@ -51,9 +53,9 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("Magic swf 1.7.1");
+ puts("Magic swf 1.7.3");
  puts("A simple tool for converting an Adobe Flash movie to a standalone movie");
- puts("This sofware was made by Popov Evgeniy Alekseyevich,2011-2026 years");
+ puts("This software was made by Popov Evgeniy Alekseyevich,2011-2026 years");
  puts("This software is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
  putchar('\n');
 }
@@ -65,13 +67,26 @@ void show_error(const char *message)
  fputc('\n',stderr);
 }
 
+void check_name(const char *name,const char *message,const int code)
+{
+ size_t length=0;
+ if (name!=NULL)
+ {
+  length=strlen(name);
+ }
+ if (length==0)
+ {
+  show_error(message);
+  exit(code);
+ }
+
+}
+
 FILE *open_input_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"rb");
- }
+ check_name(name,"The input file name is empty",EMPTY_SOURCE_NAME_ERROR);
+ target=fopen(name,"rb");
  if (target==NULL)
  {
   show_error("Can't open the input file");
@@ -83,16 +98,24 @@ FILE *open_input_file(const char *name)
 FILE *create_output_file(const char *name)
 {
  FILE *target=NULL;
- if (name!=NULL)
- {
-  target=fopen(name,"wb");
- }
+ check_name(name,"The output file name is empty",EMPTY_TARGET_NAME_ERROR);
+ target=fopen(name,"wb");
  if (target==NULL)
  {
   show_error("Can't create the output file");
   exit(CREATE_FILE_ERROR);
  }
  return target;
+}
+
+void close_output_file(FILE *output)
+{
+ if (fclose(output)!=0)
+ {
+  show_error("Can't close the output file correctly");
+  exit(CLOSE_FILE_ERROR);
+ }
+
 }
 
 void read_data(void *data,const size_t length,FILE *input)
@@ -157,14 +180,28 @@ void check_signature(FILE *input)
 
 unsigned long int get_file_size(FILE *target)
 {
- unsigned long int length=0;
- if (fseek(target,0,SEEK_END)!=0)
+ long long int length=-1;
+ if (file_seek(target,0,SEEK_END)!=0)
  {
   show_error("Can't get the file size!");
   exit(GET_FILE_SIZE_ERROR);
  }
- length=ftell(target);
- rewind(target);
+ length=file_tell(target);
+ if (length==-1)
+ {
+  show_error("Can't get the file size!");
+  exit(GET_FILE_SIZE_ERROR);
+ }
+ if (file_seek(target,0,SEEK_SET)!=0)
+ {
+  show_error("Can't rewind the file!");
+  exit(REWIND_FILE_ERROR);
+ }
+ if (length>INT_MAX)
+ {
+  show_error("The file is too big");
+  exit(BIG_FILE_ERROR);
+ }
  return length;
 }
 
@@ -312,7 +349,7 @@ void compile_flash(const char *player,const char *flash,const char *result)
  write_service_information(output,length);
  fclose(projector);
  fclose(swf);
- fclose(output);
+ close_output_file(output);
 }
 
 void work(const char *player,const char *flash)

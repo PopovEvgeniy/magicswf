@@ -3,7 +3,7 @@
        A simple tool for converting an Adobe Flash movie to a standalone movie
                 This software was made by Popov Evgeniy Alekseyevich
 
-                               Version 1.7.1.1
+                               Version 1.7.3
 
 The program description.
 
@@ -18,19 +18,24 @@ You need a Flash Player projector. You can take it here: https://archive.org/det
 Exit codes.
 
 0: The operation was successfully completed.
-1: Can't open the input file.
-2: Can't create the output file.
-3: Can't read data!
-4: Can't write data!
-5: Can't allocate memory.
-6: The executable file of the Flash Player projector was corrupted.
-7: The Flash movie was corrupted.
-8: Can't get the file size!
-9: The command-line arguments are invalid!
+1: The input file name is empty.
+2: The output file name is empty.
+3: Can't open the input file.
+4: Can't create the output file.
+5: Can't close the output file correctly.
+6: Can't read data!
+7: Can't write data!
+8: Can't allocate memory.
+9: The executable file of the Flash Player projector was corrupted.
+10: The Flash movie was corrupted.
+11: Can't get the file size!
+12: Can't rewind the file!
+13: The file is too big.
+14: The command-line arguments are invalid!
 
 License.
 
-This program is distributed under the GNU GENERAL PUBLIC LICENSE.
+This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms.
 
 The source code.
 
@@ -68,3 +73,5 @@ Version history.
 1.6.8-1.6.9: The file processing has been improved.
 1.7-1.7.1: The small changes.
 1.7.1.1: The documentation has been updated.
+1.7.2: The file processing has been improved.
+1.7.3: The small changes.
