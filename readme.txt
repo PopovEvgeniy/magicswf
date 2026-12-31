@@ -3,7 +3,11 @@
        A simple tool for converting an Adobe Flash movie to a standalone movie
                 This software was made by Popov Evgeniy Alekseyevich
 
-                               Version 1.7.3
+                               Version 1.7.4
+
+System requirements.
+
+Windows 2000 or higher.
 
 The program description.
 
@@ -75,3 +79,4 @@ Version history.
 1.7.1.1: The documentation has been updated.
 1.7.2: The file processing has been improved.
 1.7.3: The small changes.
+1.7.4: The path processing has been improved.
